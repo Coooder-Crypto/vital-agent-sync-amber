@@ -1,0 +1,27 @@
+.DS_Store
+node_modules/
+dist/
+build/
+DerivedData/
+*.xcuserdata/
+**/*.xcodeproj/project.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/
+*.xcodeproj/xcshareddata/swiftpm/Package.resolved
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Deployment secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+!**/.env.*.example
+
+# Vital Agent Sync local runtime
+.vital-agent-sync/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

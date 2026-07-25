@@ -1,0 +1,51 @@
+{
+  "name": "vital-agent-sync",
+  "version": "0.5.3",
+  "private": true,
+  "description": "Local-first Apple Health bridge for WorkBuddy and other MCP-compatible Agents.",
+  "license": "MIT",
+  "homepage": "https://github.com/Coooder-Crypto/vital-agent-sync#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Coooder-Crypto/vital-agent-sync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Coooder-Crypto/vital-agent-sync/issues"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "dev:www": "npm run dev --workspace vital-agent-sync-www",
+    "build:www": "npm run build --workspace vital-agent-sync-www",
+    "typecheck:www": "npm run typecheck --workspace vital-agent-sync-www",
+    "dev:pitch": "npm run dev --workspace vital-agent-sync-pitch",
+    "build:pitch": "npm run build --workspace vital-agent-sync-pitch",
+    "start:pitch": "npm run start --workspace vital-agent-sync-pitch",
+    "typecheck:pitch": "npm run typecheck --workspace vital-agent-sync-pitch",
+    "test:ios": "node scripts/ios-unit-tests.mjs",
+    "dev:local": "npm run dev --workspace vitalmcp",
+    "build:local": "npm run build --workspace vitalmcp",
+    "test:local": "npm run test --workspace vitalmcp",
+    "audit:relay-local": "node scripts/e2ee-relay-local-audit.mjs",
+    "audit:relay-container": "node scripts/e2ee-relay-container-audit.mjs",
+    "audit:relay-package": "node scripts/e2ee-relay-package-audit.mjs",
+    "audit:agent-adapters": "node scripts/agent-adapter-audit.mjs",
+    "audit:dependencies": "npm audit --omit=dev --workspace vitalmcp",
+    "audit:www-dependencies": "npm audit --omit=dev --workspace vital-agent-sync-www",
+    "audit:secrets": "node scripts/release-secret-scan.mjs",
+    "audit:oss": "node scripts/release-secret-scan.mjs --scope repository --history",
+    "audit:relay-hosted": "node scripts/e2ee-relay-hosted-audit.mjs",
+    "preflight:relay-production": "node scripts/e2ee-relay-production-preflight.mjs",
+    "release:npm-preflight": "node scripts/npm-release-preflight.mjs",
+    "typecheck": "npm run typecheck --workspaces"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "postcss": "8.5.16"
+  }
+}
